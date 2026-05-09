@@ -22,6 +22,7 @@ export async function generateStaticParams() {
                 let mappedCountry = loc.country_slug;
                 if (mappedCountry === 'united-states') mappedCountry = 'usa';
                 if (mappedCountry === 'united-kingdom') mappedCountry = 'uk';
+                if (mappedCountry === 'united-arab-emirates') mappedCountry = 'uae';
 
                 paths.push({
                     country: mappedCountry,

@@ -13,6 +13,14 @@ export const metadata: Metadata = {
         description: "Avg client saves $8,400/mo. Investment starts at $500. Transparent pricing, zero hidden fees. Free audit tells you the ROI before you spend a dollar.",
         url: "https://n8nera.tech/pricing/",
         type: "website",
+        images: [
+            {
+                url: "/og-image.webp",
+                width: 1200,
+                height: 630,
+                alt: "n8nera Automation Pricing — Save $8,400/mo on Average",
+            },
+        ],
     },
     twitter: {
         card: "summary_large_image",
@@ -20,6 +28,7 @@ export const metadata: Metadata = {
         creator: "@n8nera",
         title: "n8n Automation from $500 — Avg Client Saves $8,400/mo | n8nera",
         description: "Transparent pricing. No hidden fees. Free audit shows your exact ROI before you invest. Starter $500 → see full breakdown.",
+        images: ["/og-image.webp"],
     },
     alternates: {
         canonical: "https://n8nera.tech/pricing/",

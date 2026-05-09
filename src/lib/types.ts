@@ -1,4 +1,4 @@
-export interface SEOContent {
+interface SEOContent {
     title: string;
     meta_description: string;
     primary_keyword: string;
@@ -18,7 +18,7 @@ export interface ContentSection {
     body: string;
 }
 
-export interface PageContent {
+interface PageContent {
     h1: string;
     introduction: string;
     sections: ContentSection[];
@@ -26,12 +26,12 @@ export interface PageContent {
     call_to_action: string;
 }
 
-export interface PageSchema {
+interface PageSchema {
     type: string;
     structured_data: Record<string, unknown>;
 }
 
-export interface DataRequirement {
+interface DataRequirement {
     tool: string;
     format: string;
 }

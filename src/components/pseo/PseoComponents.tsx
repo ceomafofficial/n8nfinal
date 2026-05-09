@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, MapPin, HelpCircle, Code } from 'lucide-react';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
@@ -37,9 +38,20 @@ export function PseoHero({ content, city_name, city_slug, country_slug, item_slu
                         </div>
                     )}
                     
-                    <article className={`prose prose-lg max-w-none prose-headings:font-display prose-headings:text-gray-900 prose-a:text-[#4285F4] prose-p:text-gray-800 prose-li:text-gray-800 ${isSkill ? 'prose-pre:bg-gray-50 prose-pre:border prose-pre:border-gray-200 prose-pre:text-gray-800' : ''}`}>
+                    <div className={`prose prose-lg max-w-none prose-headings:font-display prose-headings:text-gray-900 prose-a:text-[#4285F4] prose-p:text-gray-800 prose-li:text-gray-800 ${isSkill ? 'prose-pre:bg-gray-50 prose-pre:border prose-pre:border-gray-200 prose-pre:text-gray-800' : ''}`}>
                         <ReactMarkdown>{content}</ReactMarkdown>
-                    </article>
+                    </div>
+
+                    {/* Dynamic Hero Image for PSEO */}
+                    <div className="mt-12 relative w-full aspect-[21/9] rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+                        <Image
+                            src="/automation-dashboard.png"
+                            alt={`${item_name} ${type} implementation for businesses in ${city_name}`}
+                            fill
+                            className="object-cover"
+                            priority
+                        />
+                    </div>
 
                     <div className={`mt-12 flex flex-col sm:flex-row gap-4 justify-start ${isSkill ? 'p-8 google-card bg-white' : ''}`}>
                         {isSkill ? (

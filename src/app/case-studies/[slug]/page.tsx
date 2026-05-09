@@ -176,7 +176,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
                             <div className="relative w-full h-full rounded-xl overflow-hidden bg-dark-900">
                                 <Image
                                     src={study.image}
-                                    alt="n8n Workflow Diagram"
+                                    alt={`${study.title} Workflow Architecture Diagram`}
                                     fill
                                     className="object-contain"
                                     priority

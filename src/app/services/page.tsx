@@ -1,4 +1,4 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
@@ -26,6 +26,14 @@ export const metadata: Metadata = {
         description: "CRM, WhatsApp, AI voice agents, data pipelines & 12 more services. 200+ workflows built. From $500/project. Free audit available.",
         url: "https://n8nera.tech/services/",
         type: "website",
+        images: [
+            {
+                url: "/og-image.webp",
+                width: 1200,
+                height: 630,
+                alt: "n8nera — 16 n8n Automation Services | Save 20+ Hrs/Week",
+            },
+        ],
     },
     twitter: {
         card: "summary_large_image",
@@ -33,6 +41,7 @@ export const metadata: Metadata = {
         creator: "@n8nera",
         title: "16 n8n Automation Services — From $500/Project | n8nera",
         description: "CRM, WhatsApp, AI voice agents & 12 more services. 200+ workflows built. Free audit available.",
+        images: ["/og-image.webp"],
     },
     alternates: {
         canonical: "https://n8nera.tech/services/",

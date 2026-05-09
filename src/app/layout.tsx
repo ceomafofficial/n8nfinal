@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
+import LanguageSetter from "@/components/ui/LanguageSetter";
 import { getHomepageSchema } from "@/lib/schema";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -189,7 +190,8 @@ export default function RootLayout({
         {/* ── 2026 Semantic SEO: Entity Disambiguation ── */}
         <meta name="entity.type" content="ProfessionalService" />
         <meta name="entity.name" content="n8nera" />
-        <meta name="entity.sameAs" content="https://linkedin.com/company/n8nera, https://twitter.com/n8nera" />
+        <meta name="entity.sameAs" content="https://linkedin.com/company/n8nera" />
+        <meta name="entity.sameAs" content="https://twitter.com/n8nera" />
         <meta name="entity.knowsAbout" content="n8n workflow automation, AI voice agents, CRM automation, business process automation, WhatsApp automation, agentic AI" />
 
         {/* ── SXO: Preconnect for performance ── */}
@@ -239,6 +241,7 @@ export default function RootLayout({
         className={`${jakarta.variable} ${instrument.variable} antialiased bg-white text-dark-950 min-h-screen`}
         suppressHydrationWarning
       >
+        <LanguageSetter />
         <Navbar />
         <main id="main-content" className="relative">{children}</main>
         <Footer />

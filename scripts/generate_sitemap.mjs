@@ -69,6 +69,7 @@ const generateSitemapString = () => {
         let mappedCountry = loc.country_slug;
         if (mappedCountry === 'united-states') mappedCountry = 'usa';
         if (mappedCountry === 'united-kingdom') mappedCountry = 'uk';
+        if (mappedCountry === 'united-arab-emirates') mappedCountry = 'uae';
 
         services.forEach(srv => {
             if (loc.country_slug && loc.city_slug && srv.service_slug) {

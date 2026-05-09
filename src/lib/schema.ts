@@ -25,7 +25,7 @@ export const founderSchema = {
 };
 
 // ── Brand Entity ────────────────────────────────────────────────────────────
-export const brandSchema = {
+const brandSchema = {
     "@type": "Brand",
     "@id": "https://n8nera.tech/#brand",
     name: "n8nera",
@@ -42,7 +42,7 @@ export const brandSchema = {
 };
 
 // ── Review Entities (Individual — E-E-A-T social proof) ────────────────────
-export const reviewSchemas = [
+const reviewSchemas = [
     {
         "@type": "Review",
         "@id": "https://n8nera.tech/#review-1",
@@ -102,7 +102,7 @@ export const reviewSchemas = [
 ];
 
 // ── Topical Authority: DefinedTermSet (Semantic Vocabulary) ────────────────
-export const topicalAuthoritySchema = {
+const topicalAuthoritySchema = {
     "@type": "DefinedTermSet",
     "@id": "https://n8nera.tech/#topical-authority",
     name: "n8nera Expertise Domain Vocabulary",
@@ -153,7 +153,7 @@ export const topicalAuthoritySchema = {
     ],
 };
 
-export const organizationSchema = {
+const organizationSchema = {
     "@context": "https://schema.org",
     "@type": ["Organization", "ProfessionalService"],
     "@id": "https://n8nera.tech/#organization",
@@ -364,7 +364,7 @@ export const organizationSchema = {
     ]
 };
 
-export const websiteSchema = {
+const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": "https://n8nera.tech/#website",
@@ -395,7 +395,7 @@ export const websiteSchema = {
     },
 };
 
-export const siteNavigationSchema = {
+const siteNavigationSchema = {
     "@context": "https://schema.org",
     "@type": "SiteNavigationElement",
     "@id": "https://n8nera.tech/#navigation",
@@ -463,94 +463,7 @@ export const aboutPageSchema = {
     }
 };
 
-export const contactPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "@id": "https://n8nera.tech/contact#webpage",
-    url: "https://n8nera.tech/contact",
-    name: "Contact n8nera - Get in Touch",
-    description: "Contact n8nera for automation and AI solutions. Email, phone, WhatsApp — serving UAE clients remotely from Pakistan.",
-    mainEntity: {
-        "@id": "https://n8nera.tech/#organization"
-    },
-    breadcrumb: {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-            {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: "https://n8nera.tech"
-            },
-            {
-                "@type": "ListItem",
-                position: 2,
-                name: "Contact",
-                item: "https://n8nera.tech/contact"
-            }
-        ]
-    }
-};
 
-export function getLocalBusinessSchema(serviceName: string, serviceUrl: string, serviceDescription: string) {
-    return {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "@id": `https://n8nera.tech${serviceUrl}#profservice`,
-        name: `n8nera - ${serviceName}`,
-        description: serviceDescription,
-        url: `https://n8nera.tech${serviceUrl}`,
-        telephone: "+92-314-1603089",
-        email: "n8nera@gmail.com",
-        address: {
-            "@type": "PostalAddress",
-            streetAddress: "Satellite Town",
-            addressLocality: "Rahim Yar Khan",
-            addressRegion: "Punjab",
-            postalCode: "64200",
-            addressCountry: "PK"
-        },
-        geo: {
-            "@type": "GeoCoordinates",
-            latitude: "28.4212",
-            longitude: "70.2989"
-        },
-        areaServed: [
-            {
-                "@type": "City",
-                name: "Dubai",
-                containedIn: {
-                    "@type": "Country",
-                    name: "United Arab Emirates"
-                }
-            },
-            {
-                "@type": "Country",
-                name: "United Arab Emirates"
-            }
-        ],
-        priceRange: "$$-$$$",
-        openingHoursSpecification: [
-            {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                opens: "09:00",
-                closes: "18:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: "Saturday",
-                opens: "10:00",
-                closes: "16:00"
-            }
-        ],
-        sameAs: [
-            "https://linkedin.com/company/n8nera",
-            "https://twitter.com/n8nera",
-            "https://instagram.com/n8nera"
-        ]
-    };
-}
 
 export function getServiceSchema(serviceName: string, serviceUrl: string, serviceDescription: string, price?: string) {
     return {
@@ -626,8 +539,7 @@ export function getBreadcrumbSchema(items: Array<{ name: string; url: string }>)
     };
 }
 
-// Blog Schema for blog/content
-export const blogSchema = {
+const blogSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": "https://n8nera.tech/blog#blog",
@@ -856,36 +768,7 @@ export function getCollectionPageSchema(opts: {
 /**
  * Article/CaseStudy schema with AEO optimizations
  */
-export function getCaseStudySchema(opts: {
-    url: string;
-    title: string;
-    description: string;
-    image?: string;
-    industry: string;
-    results: Array<{ metric: string; label: string }>;
-    datePublished?: string;
-}) {
-    return {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "@id": `${opts.url}#article`,
-        headline: opts.title,
-        description: opts.description,
-        url: opts.url,
-        ...(opts.image && { image: opts.image }),
-        author: { "@id": "https://n8nera.tech/#organization" },
-        publisher: { "@id": "https://n8nera.tech/#organization" },
-        mainEntityOfPage: { "@id": `${opts.url}#webpage` },
-        articleSection: opts.industry,
-        ...(opts.datePublished && { datePublished: opts.datePublished }),
-        speakable: getSpeakableSchema(opts.url),
-        about: opts.results.map(r => ({
-            "@type": "QuantitativeValue",
-            name: r.label,
-            value: r.metric,
-        })),
-    };
-}
+
 
 /**
  * LocalBusiness schema optimized for GEO (city-specific pages)
@@ -951,30 +834,7 @@ export function getGeoTargetedServiceSchema(opts: {
  * Generates a complete knowledge graph for AI engines,
  * linking all entities together for maximum AGO/GEO visibility.
  */
-export function getKnowledgeGraphSchema() {
-    return {
-        "@context": "https://schema.org",
-        "@graph": [
-            organizationSchema,
-            websiteSchema,
-            siteNavigationSchema,
-            blogSchema,
-            founderSchema,
-            brandSchema,
-            topicalAuthoritySchema,
-            {
-                "@type": "WebPage",
-                "@id": "https://n8nera.tech/#webpage",
-                url: "https://n8nera.tech",
-                name: "n8nera | #1 Global n8n Automation & AI Agency",
-                isPartOf: { "@id": "https://n8nera.tech/#website" },
-                about: { "@id": "https://n8nera.tech/#organization" },
-                speakable: getSpeakableSchema("https://n8nera.tech"),
-                lastReviewed: "2026-02-12",
-            },
-        ],
-    };
-}
+
 
 /**
  * ProfilePage schema — 2026 E-E-A-T signal for entity authority pages.
@@ -1005,46 +865,7 @@ export function getProfilePageSchema(opts: {
  * Enhanced BlogPosting schema with full E-E-A-T signals.
  * Links author → organization, adds topical authority reference.
  */
-export function getBlogPostingSchema(opts: {
-    url: string;
-    title: string;
-    description: string;
-    image?: string;
-    authorName: string;
-    datePublished: string;
-    dateModified?: string;
-    keywords?: string[];
-    wordCount?: number;
-    articleSection?: string;
-    inLanguage?: string;
-}) {
-    return {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "@id": `${opts.url}#blogposting`,
-        headline: opts.title,
-        description: opts.description,
-        url: opts.url,
-        ...(opts.image && { image: opts.image }),
-        author: {
-            "@type": "Person",
-            name: opts.authorName,
-            url: "https://n8nera.tech/about-us",
-            worksFor: { "@id": "https://n8nera.tech/#organization" },
-        },
-        publisher: { "@id": "https://n8nera.tech/#organization" },
-        mainEntityOfPage: { "@id": `${opts.url}#webpage` },
-        isPartOf: { "@id": "https://n8nera.tech/blog#blog" },
-        about: { "@id": "https://n8nera.tech/#topical-authority" },
-        datePublished: opts.datePublished,
-        ...(opts.dateModified && { dateModified: opts.dateModified }),
-        ...(opts.keywords && { keywords: opts.keywords.join(", ") }),
-        ...(opts.wordCount && { wordCount: opts.wordCount }),
-        ...(opts.articleSection && { articleSection: opts.articleSection }),
-        inLanguage: opts.inLanguage || "en",
-        speakable: getSpeakableSchema(opts.url),
-    };
-}
+
 /**
  * International GEO-targeted schema for non-UAE city pages.
  * Used for USA, Canada, Netherlands city landing pages.
@@ -1114,3 +935,60 @@ export function getInternationalGeoSchema(opts: {
         ],
     };
 }
+
+/**
+ * International GEO-targeted schema for country landing pages.
+ */
+export function getCountryTargetedServiceSchema(opts: {
+    countryName: string;
+    countryCode: string;
+    countrySlug: string;
+    services: Array<{ name: string; url: string }>;
+}) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": `https://n8nera.tech/${opts.countrySlug}#profservice`,
+        name: `n8nera - n8n Automation Agency in ${opts.countryName}`,
+        description: `Premium n8n workflow automation, AI voice agents, CRM automation, and business process optimization for businesses in ${opts.countryName}.`,
+        url: `https://n8nera.tech/${opts.countrySlug}/`,
+        telephone: "+92-314-1603089",
+        email: "n8nera@gmail.com",
+        address: {
+            "@type": "PostalAddress",
+            streetAddress: "Satellite Town",
+            addressLocality: "Rahim Yar Khan",
+            addressRegion: "Punjab",
+            postalCode: "64200",
+            addressCountry: "PK",
+        },
+        areaServed: {
+            "@type": "Country",
+            name: opts.countryName,
+        },
+        priceRange: "$$-$$$",
+        aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: "4.9",
+            bestRating: "5",
+            ratingCount: "127",
+        },
+        hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `n8n Automation Services in ${opts.countryName}`,
+            itemListElement: opts.services.map(s => ({
+                "@type": "Offer",
+                itemOffered: {
+                    "@type": "Service",
+                    name: s.name,
+                    url: s.url,
+                },
+            })),
+        },
+        sameAs: [
+            "https://linkedin.com/company/n8nera",
+            "https://twitter.com/n8nera",
+            "https://instagram.com/n8nera",
+        ],
+    };
+}

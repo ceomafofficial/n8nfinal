@@ -12,6 +12,7 @@ import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import FAQSection from "@/components/sections/FAQSection";
 import CTASection from "@/components/sections/CTASection";
 import ContentRichSection from "@/components/sections/ContentRichSection";
+import { faqs, generateFAQSchema } from "@/lib/data/faq";
 
 export const metadata: Metadata = {
   title: {
@@ -25,12 +26,28 @@ export const metadata: Metadata = {
       "AI workflows that save 20+ hrs/week & cut costs 60%. CRM, WhatsApp, AI voice agents. Trusted by 100+ businesses. Free automation audit available →",
     url: "https://n8nera.tech/",
     type: "website",
+    images: [
+      {
+        url: "/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "n8nera — #1 n8n Automation Agency | Save 20+ Hrs/Week",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.webp"],
   },
 };
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }}
+      />
       <HeroSection />
       <BeforeAfterSection />
       <ServicesSection />

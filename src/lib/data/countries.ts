@@ -74,7 +74,7 @@ export const netherlandsCities: CountryCity[] = [
 ];
 
 // ── Country Definitions ────────────────────────────────────────────────
-export const countries: Country[] = [
+const countries: Country[] = [
     {
         id: "usa",
         name: "United States",
@@ -176,17 +176,18 @@ export function getCountryById(id: string): Country | undefined {
     return countries.find(c => c.id === id);
 }
 
-export function getCityById(countryId: string, cityId: string): CountryCity | undefined {
-    const country = getCountryById(countryId);
-    return country?.cities.find(c => c.id === cityId);
+export function getAllCountries(): Country[] {
+    return countries;
 }
 
-export function getAllCountryCities(): Array<{ countryId: string; countryName: string; city: CountryCity }> {
-    return countries.flatMap(country =>
+export function getAllCities() {
+    return countries.flatMap(country => 
         country.cities.map(city => ({
-            countryId: country.id,
-            countryName: country.name,
-            city,
+            ...city,
+            country_id: country.id,
+            country_slug: country.id === 'usa' ? 'united-states' : country.id === 'uae' ? 'united-arab-emirates' : country.id
         }))
     );
 }
+
+

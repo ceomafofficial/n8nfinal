@@ -51,3 +51,7 @@ debug_excel.js
 extract_404.js
 filter_urls.js
 knip_output.txt
+build.log
+build-output.txt
+.next/
+out/

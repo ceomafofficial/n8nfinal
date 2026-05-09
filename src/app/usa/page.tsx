@@ -1,11 +1,12 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { usaCities, getCountryById } from "@/lib/data/countries";
 import { services } from "@/lib/data/services";
 import { MapPin, ArrowRight, Globe, Shield, Zap, Clock } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { getCollectionPageSchema } from "@/lib/schema";
+import { getCollectionPageSchema, getCountryTargetedServiceSchema } from "@/lib/schema";
 
 const country = getCountryById("usa")!;
 
@@ -32,11 +33,20 @@ export const metadata: Metadata = {
             "AI workflows, CRM & WhatsApp automation for US businesses. Serving all 50 states. 200+ implementations. Free audit available.",
         url: "https://n8nera.tech/usa/",
         type: "website",
+        images: [
+            {
+                url: "/og-image.webp",
+                width: 1200,
+                height: 630,
+                alt: "n8nera — #1 n8n Automation Agency USA | Serving All 50 States",
+            },
+        ],
     },
     twitter: {
         card: "summary_large_image",
         title: "#1 n8n Automation Agency USA — Free Audit | n8nera",
         description: "n8n automation for US businesses. 200+ workflows. All 50 states. Get your free audit today.",
+        images: ["/og-image.webp"],
     },
     alternates: {
         canonical: "https://n8nera.tech/usa/",
@@ -114,12 +124,22 @@ export default function USAPage() {
         ],
     };
 
+    const topServices = services.slice(0, 6);
+
+    const countryServiceSchema = getCountryTargetedServiceSchema({
+        countryName: "United States",
+        countryCode: "US",
+        countrySlug: "usa",
+        services: topServices.map(s => ({
+            name: s.title,
+            url: `https://n8nera.tech/services/${s.id}/`,
+        })),
+    });
+
     const combinedSchema = {
         "@context": "https://schema.org",
-        "@graph": [locationsSchema, usaFAQSchema],
+        "@graph": [locationsSchema, usaFAQSchema, countryServiceSchema],
     };
-
-    const topServices = services.slice(0, 6);
 
     return (
         <div className="pt-20">
@@ -150,6 +170,18 @@ export default function USAPage() {
                             business process optimization for companies across all 50 states. 200+ implementations.
                             99.8% satisfaction rate.
                         </p>
+
+                        {/* Hero Image */}
+                        <div className="relative w-full max-w-4xl mx-auto aspect-video rounded-2xl overflow-hidden shadow-2xl mb-12 border border-gray-100">
+                            <Image
+                                src="/usa-hero.png"
+                                alt="Modern n8n automation dashboard for US businesses in NYC office"
+                                fill
+                                className="object-cover"
+                                priority
+                            />
+                        </div>
+
                         <div className="flex flex-wrap justify-center gap-4">
                             <Link href="/contact" className="btn-primary">
                                 Book Free Automation Audit

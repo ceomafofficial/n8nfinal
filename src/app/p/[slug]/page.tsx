@@ -44,9 +44,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: page.seo.title,
         description: page.seo.meta_description,
         keywords: [page.seo.primary_keyword, ...page.seo.secondary_keywords],
-        // noindex: Thin/programmatic content — avoid index dilution
+        // Programmatic SEO content
         robots: {
-            index: false,
+            index: true,
             follow: true,
         },
         alternates: {
@@ -56,7 +56,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             title: page.seo.title,
             description: page.seo.meta_description,
             type: "article",
-            url: `https://n8nera.tech/p/${page.url}`
+            url: `https://n8nera.tech/p/${page.url}`,
+            images: [
+                {
+                    url: "/og-image.webp",
+                    width: 1200,
+                    height: 630,
+                    alt: page.seo.title,
+                }
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: page.seo.title,
+            description: page.seo.meta_description,
+            images: ["/og-image.webp"],
         }
     };
 }
@@ -87,10 +101,10 @@ export default async function ProgrammaticSeoPage({ params }: { params: Promise<
         "@type": "FAQPage",
         "mainEntity": page.content.faq.map((f: FAQItem) => ({
             "@type": "Question",
-            "name": f.question,
+            "name": f.question || f.q,
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": f.answer
+                "text": f.answer || f.a
             }
         }))
     } : null;
@@ -161,11 +175,11 @@ export default async function ProgrammaticSeoPage({ params }: { params: Promise<
                                 <AnimatedSection key={index} delay={index * 0.05}>
                                     <details className="group google-card overflow-hidden bg-white">
                                         <summary className="flex items-center justify-between p-6 cursor-pointer text-gray-900 font-semibold hover:text-[#4285F4] transition-colors">
-                                            {faq.question}
+                                            {faq.question || faq.q}
                                             <ArrowRight className="w-5 h-5 text-[#4285F4] transition-transform group-open:rotate-90 flex-shrink-0 ml-4" />
                                         </summary>
                                         <div className="px-6 pb-6 text-gray-600 leading-relaxed">
-                                            {faq.answer}
+                                            {faq.answer || faq.a}
                                         </div>
                                     </details>
                                 </AnimatedSection>

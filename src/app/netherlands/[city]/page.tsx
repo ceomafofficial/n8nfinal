@@ -271,7 +271,7 @@ export default async function NetherlandsCityPage({ params }: CityPageProps) {
                             <Link key={otherCity.id} href={`/netherlands/${otherCity.id}`}
                                 className="flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-white/10 hover:border-accent-500/30 hover:bg-white/10 transition-all">
                                 <MapPin className="w-4 h-4 text-accent-400" />
-                                <span className="text-white">{otherCity.name}</span>
+                                <span className="text-white">n8n Automatisering in {otherCity.name}</span>
                             </Link>
                         ))}
                     </div>

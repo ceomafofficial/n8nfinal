@@ -24,7 +24,7 @@ function seededRandom(seedStr: string) {
 /**
  * Parses spintax like {A|B|C} deterministically.
  */
-export function parseSpintax(text: string, seed: string): string {
+function parseSpintax(text: string, seed: string): string {
     const random = seededRandom(seed);
     const spintaxRegex = /\{([^{}]+)\}/g;
     
@@ -131,6 +131,7 @@ export function resolveLocation(countryParam: string, cityParam: string): Locati
     let searchCountry = countryParam;
     if (searchCountry === 'usa') searchCountry = 'united-states';
     if (searchCountry === 'uk') searchCountry = 'united-kingdom';
+    if (searchCountry === 'uae') searchCountry = 'united-arab-emirates';
     
     const locations = getLocations();
     return locations.find(l => l.country_slug === searchCountry && l.city_slug === cityParam);

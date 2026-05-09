@@ -1,11 +1,12 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { uaeCities } from "@/lib/data/industries";
 import { services } from "@/lib/data/services";
 import { MapPin, ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { getCollectionPageSchema } from "@/lib/schema";
+import { getCollectionPageSchema, getCountryTargetedServiceSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
     title: "n8n Automation Agency UAE — Dubai, Abu Dhabi & All Emirates",
@@ -94,10 +95,21 @@ export default function LocationsPage() {
                             Serving Businesses{" "}
                             <span className="text-[#4285F4]">Across the UAE</span>
                         </h1>
-                        <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                        <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10">
                             From Dubai to Abu Dhabi, Sharjah to Ras Al Khaimah, we provide
                             premium automation and AI services to businesses in every emirate.
                         </p>
+
+                        {/* Hero Image */}
+                        <div className="relative w-full max-w-4xl mx-auto aspect-video rounded-2xl overflow-hidden shadow-2xl mb-12 border border-gray-100">
+                            <Image
+                                src="/uae-hero.png"
+                                alt="Futuristic n8n automation dashboard for UAE businesses in Dubai skyscraper"
+                                fill
+                                className="object-cover"
+                                priority
+                            />
+                        </div>
                     </AnimatedSection>
                 </div>
             </section>

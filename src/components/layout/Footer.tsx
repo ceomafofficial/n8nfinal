@@ -49,7 +49,7 @@ const footerLinks = {
         { name: "Privacy Policy", href: "/privacy-policy" },
         { name: "Cookie Policy", href: "/cookie-policy" },
         { name: "Security & Compliance", href: "/security-compliance" },
-        { name: "HTML Sitemap", href: "/sitemap" },
+        // { name: "HTML Sitemap", href: "/sitemap" },
         { name: "XML Sitemap", href: "/sitemap.xml" },
     ],
 };
@@ -58,7 +58,7 @@ const socialLinks = [
     { name: "LinkedIn", href: "https://linkedin.com/company/n8nera", icon: Linkedin },
     { name: "Twitter", href: "https://twitter.com/n8nera", icon: Twitter },
     { name: "Instagram", href: "https://instagram.com/n8nera", icon: Instagram },
-    { name: "YouTube", href: "https://youtube.com/@n8nera", icon: Youtube },
+    // { name: "YouTube", href: "https://youtube.com/@n8nera", icon: Youtube },
     { name: "Facebook", href: "https://facebook.com/n8nera", icon: Facebook },
 
 ];

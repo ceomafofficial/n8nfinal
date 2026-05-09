@@ -87,6 +87,9 @@ Allow: /
 User-agent: GeminiBot
 Allow: /
 
+User-agent: GoogleOther
+Allow: /
+
 # ═══════════════════════════════════════════════════════════════════════════
 # 2. AI TRAINING / DATA-INGESTION CRAWLERS — LLM docs only
 #    These bots collect content for model training or fine-tuning.
@@ -95,42 +98,22 @@ Allow: /
 
 # OpenAI training crawler
 User-agent: GPTBot
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llms-schema.json
-Allow: /.well-known/
-Disallow: /
+Allow: /
 
 # Google AI / Gemini training
 User-agent: Google-Extended
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llms-schema.json
-Allow: /.well-known/
-Disallow: /
+Allow: /
 
 # Anthropic training crawlers
 User-agent: anthropic-ai
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llms-schema.json
-Allow: /.well-known/
-Disallow: /
+Allow: /
 
 User-agent: ClaudeBot
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llms-schema.json
-Allow: /.well-known/
-Disallow: /
+Allow: /
 
 # Common Crawl (training datasets)
 User-agent: CCBot
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llms-schema.json
-Allow: /.well-known/
-Disallow: /
+Allow: /
 
 # Apple AI training (Apple Intelligence)
 User-agent: Applebot-Extended
@@ -142,11 +125,7 @@ Disallow: /
 
 # Cohere training crawler
 User-agent: cohere-ai
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llms-schema.json
-Allow: /.well-known/
-Disallow: /
+Allow: /
 
 # Meta training crawlers
 User-agent: FacebookBot
@@ -165,11 +144,7 @@ Disallow: /
 
 # ByteDance / TikTok training crawler
 User-agent: Bytespider
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /llms-schema.json
-Allow: /.well-known/
-Disallow: /
+Allow: /
 
 # Amazon AI crawler
 User-agent: Amazonbot

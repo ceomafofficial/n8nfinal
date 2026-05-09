@@ -1,4 +1,4 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
 import Link from "next/link";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { ArrowRight, Zap, Target, Users, Award, Globe, Shield } from "lucide-react";
@@ -66,6 +66,22 @@ export default function AboutPage() {
                 { name: "Home", url: "https://n8nera.tech" },
                 { name: "About Us", url: "https://n8nera.tech/about-us" },
             ]),
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Is n8nera a certified n8n partner?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "Yes, n8nera is a certified n8n implementation partner. Our team consists of expert developers with years of experience building production-grade workflows." }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Where is n8nera based?",
+                        "acceptedAnswer": { "@type": "Answer", "text": "We are based in Pakistan and serve businesses across the USA, UAE, Canada, and the Netherlands remotely." }
+                    }
+                ]
+            }
         ],
     };
 
@@ -165,13 +181,52 @@ export default function AboutPage() {
                 </div>
             </section>
 
+            {/* FAQ Section */}
+            <section className="relative py-20 overflow-hidden bg-white">
+                <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <AnimatedSection>
+                        <h2 className="text-3xl font-display font-bold text-gray-900 mb-10 text-center">Frequently Asked Questions</h2>
+                        <div className="space-y-4">
+                            {[
+                                {
+                                    q: "Is n8nera a certified n8n partner?",
+                                    a: "Yes, n8nera is a certified n8n implementation partner. Our team consists of expert developers with years of experience building production-grade workflows."
+                                },
+                                {
+                                    q: "Where is n8nera based?",
+                                    a: "We are based in Pakistan and serve businesses across the USA, UAE, Canada, and the Netherlands remotely. This allows us to provide premium automation services at competitive rates while maintaining full timezone coverage."
+                                },
+                                {
+                                    q: "How long does a typical automation project take?",
+                                    a: "Most of our automation projects are delivered within 14 days. Larger enterprise integrations may take longer, but we prioritize quick ROI and rapid deployment."
+                                },
+                                {
+                                    q: "Do you offer post-deployment support?",
+                                    a: "Absolutely. We provide dedicated support and maintenance to ensure your workflows continue running flawlessly as your business scales."
+                                }
+                            ].map((faq, i) => (
+                                <details key={i} className="group google-card bg-white overflow-hidden">
+                                    <summary className="flex items-center justify-between p-6 cursor-pointer text-gray-900 font-semibold hover:text-[#4285F4] transition-colors">
+                                        {faq.q}
+                                        <ArrowRight className="w-5 h-5 text-[#4285F4] transition-transform group-open:rotate-90" />
+                                    </summary>
+                                    <div className="px-6 pb-6 text-gray-600 border-t border-gray-50 pt-4">
+                                        {faq.a}
+                                    </div>
+                                </details>
+                            ))}
+                        </div>
+                    </AnimatedSection>
+                </div>
+            </section>
+
             {/* CTA */}
             <section className="relative py-20 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br [#4285F4]" />
+                <div className="absolute inset-0 bg-[#4285F4]" />
                 <div className="relative max-w-4xl mx-auto px-4 text-center">
                     <AnimatedSection>
-                        <h2 className="text-3xl font-display font-bold text-gray-900 mb-4">Ready to Work Together?</h2>
-                        <p className="text-lg text-gray-400 mb-8">Let&apos;s discuss how n8nera can transform your business operations.</p>
+                        <h2 className="text-3xl font-display font-bold text-white mb-4">Ready to Work Together?</h2>
+                        <p className="text-lg text-blue-50 mb-8">Let&apos;s discuss how n8nera can transform your business operations.</p>
                         <Link href="/contact" className="btn-primary">
                             Book Free Consultation <ArrowRight className="w-5 h-5" />
                         </Link>

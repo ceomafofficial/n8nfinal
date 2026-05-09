@@ -1,11 +1,12 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { canadaCities, getCountryById } from "@/lib/data/countries";
 import { services } from "@/lib/data/services";
 import { MapPin, ArrowRight, Globe, Shield, Zap, Clock } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { getCollectionPageSchema } from "@/lib/schema";
+import { getCollectionPageSchema, getCountryTargetedServiceSchema } from "@/lib/schema";
 
 const country = getCountryById("canada")!;
 
@@ -33,11 +34,20 @@ export const metadata: Metadata = {
             "n8n automation for Canadian businesses. PIPEDA compliant. Serving Toronto, Vancouver, Montreal & all provinces. Free audit.",
         url: "https://n8nera.tech/canada/",
         type: "website",
+        images: [
+            {
+                url: "/og-image.webp",
+                width: 1200,
+                height: 630,
+                alt: "n8nera — #1 n8n Automation Agency Canada | PIPEDA Compliant",
+            },
+        ],
     },
     twitter: {
         card: "summary_large_image",
         title: "n8n Automation Agency Canada — PIPEDA Compliant | n8nera",
         description: "n8n automation for Canadian businesses. PIPEDA compliant. All provinces. Free audit.",
+        images: ["/og-image.webp"],
     },
     alternates: {
         canonical: "https://n8nera.tech/canada/",
@@ -106,12 +116,22 @@ export default function CanadaPage() {
         ],
     };
 
+    const topServices = services.slice(0, 6);
+
+    const countryServiceSchema = getCountryTargetedServiceSchema({
+        countryName: "Canada",
+        countryCode: "CA",
+        countrySlug: "canada",
+        services: topServices.map(s => ({
+            name: s.title,
+            url: `https://n8nera.tech/services/${s.id}/`,
+        })),
+    });
+
     const combinedSchema = {
         "@context": "https://schema.org",
-        "@graph": [locationsSchema, canadaFAQSchema],
+        "@graph": [locationsSchema, canadaFAQSchema, countryServiceSchema],
     };
-
-    const topServices = services.slice(0, 6);
 
     return (
         <div className="pt-20">
@@ -140,6 +160,18 @@ export default function CanadaPage() {
                             Enterprise-grade n8n workflow automation, AI voice agents, and business process optimization
                             for companies across all Canadian provinces. PIPEDA compliant. 200+ implementations.
                         </p>
+
+                        {/* Hero Image */}
+                        <div className="relative w-full max-w-4xl mx-auto aspect-video rounded-2xl overflow-hidden shadow-2xl mb-12 border border-gray-100">
+                            <Image
+                                src="/canada-hero.png"
+                                alt="Modern n8n automation dashboard for Canadian businesses in Toronto office"
+                                fill
+                                className="object-cover"
+                                priority
+                            />
+                        </div>
+
                         <div className="flex flex-wrap justify-center gap-4">
                             <Link href="/contact" className="btn-primary">
                                 Book Free Automation Audit <ArrowRight className="w-5 h-5" />

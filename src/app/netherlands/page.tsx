@@ -1,11 +1,12 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { netherlandsCities, getCountryById } from "@/lib/data/countries";
 import { services } from "@/lib/data/services";
 import { MapPin, ArrowRight, Globe, Shield, Zap, Clock } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { getCollectionPageSchema } from "@/lib/schema";
+import { getCollectionPageSchema, getCountryTargetedServiceSchema } from "@/lib/schema";
 
 const country = getCountryById("netherlands")!;
 
@@ -35,11 +36,20 @@ export const metadata: Metadata = {
         url: "https://n8nera.tech/netherlands/",
         type: "website",
         locale: "nl_NL",
+        images: [
+            {
+                url: "/og-image.webp",
+                width: 1200,
+                height: 630,
+                alt: "n8nera — #1 n8n Automatisering Nederland | GDPR/AVG Compliant",
+            },
+        ],
     },
     twitter: {
         card: "summary_large_image",
         title: "n8n Automatisering Nederland — Gratis Audit | n8nera",
         description: "n8n automation voor Nederlandse bedrijven. GDPR/AVG compliant. Gratis audit.",
+        images: ["/og-image.webp"],
     },
     alternates: {
         canonical: "https://n8nera.tech/netherlands/",
@@ -116,12 +126,22 @@ export default function NetherlandsPage() {
         ],
     };
 
+    const topServices = services.slice(0, 6);
+
+    const countryServiceSchema = getCountryTargetedServiceSchema({
+        countryName: "Netherlands",
+        countryCode: "NL",
+        countrySlug: "netherlands",
+        services: topServices.map(s => ({
+            name: s.title,
+            url: `https://n8nera.tech/services/${s.id}/`,
+        })),
+    });
+
     const combinedSchema = {
         "@context": "https://schema.org",
-        "@graph": [locationsSchema, nlFAQSchema],
+        "@graph": [locationsSchema, nlFAQSchema, countryServiceSchema],
     };
-
-    const topServices = services.slice(0, 6);
 
     return (
         <div className="pt-20">
@@ -143,13 +163,25 @@ export default function NetherlandsPage() {
                             🇳🇱 Serving the Netherlands
                         </span>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-gray-900 mb-6">
-                            Top n8n Automation Agency{" "}
+                            #1 n8n Automatisering Bureau{" "}
                             <span className="text-[#4285F4]">voor Nederlandse Bedrijven</span>
                         </h1>
                         <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8" data-speakable="true">
                             Enterprise-grade n8n workflow automatisering, AI voice agents, CRM automation, and intelligent
                             business process optimization for Dutch companies. GDPR/AVG compliant. EU-hosted deployments.
                         </p>
+
+                        {/* Hero Image */}
+                        <div className="relative w-full max-w-4xl mx-auto aspect-video rounded-2xl overflow-hidden shadow-2xl mb-12 border border-gray-100">
+                            <Image
+                                src="/netherlands-hero.png"
+                                alt="Modern n8n automation dashboard for Dutch businesses in Amsterdam office"
+                                fill
+                                className="object-cover"
+                                priority
+                            />
+                        </div>
+
                         <div className="flex flex-wrap justify-center gap-4">
                             <Link href="/contact" className="btn-primary">
                                 Book Free Automation Audit <ArrowRight className="w-5 h-5" />
